@@ -5,6 +5,7 @@
     <title>Research – Madison Coots</title>
     <link rel="icon" href="images/v3.png" type="image/png">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <link href="https://fonts.googleapis.com/css?family=Source+Code+Pro:300,400,500|Source+Sans+Pro:200,300,400,600" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <style>
@@ -112,6 +113,129 @@
         margin: 0 0 4vh 0;
       }
 
+      .page-summary p { margin: 0 0 0.85em 0; }
+
+      .research-questions {
+        margin: 0;
+        padding-left: 1.25em;
+      }
+
+      .research-questions li { margin: 0.4em 0; }
+      .research-questions li:last-child { margin-bottom: 0; }
+
+      .research-label {
+        font-style: italic;
+      }
+
+      .research-intro {
+        display: flex;
+        align-items: flex-start;
+        gap: clamp(28px, 3.5vw, 56px);
+        margin-bottom: 4vh;
+      }
+
+      .research-video {
+        flex: 0 1 30%;
+        max-width: 360px;
+        margin: 2px 0 0;
+        min-width: 0;
+      }
+
+      .research-intro-copy { flex: 1; min-width: 0; }
+      .research-intro .page-summary { margin-bottom: 0; }
+
+      .video-shell {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #111;
+        overflow: hidden;
+      }
+
+      .video-player,
+      .video-facade {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .video-facade {
+        display: block;
+        padding: 0;
+        background: #111;
+        overflow: hidden;
+        cursor: pointer;
+        z-index: 1;
+      }
+
+      .video-shell.is-playing .video-facade { display: none; }
+
+      .video-facade img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .video-facade::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.08);
+        transition: background 0.15s ease;
+        z-index: 1;
+      }
+
+      .video-facade:hover::before { background: rgba(0, 0, 0, 0.2); }
+
+      .video-facade:focus-visible {
+        outline: 2px solid #367b8e;
+        outline-offset: 3px;
+      }
+
+      .video-play {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 2;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.94);
+        box-shadow: 0 1px 8px rgba(0, 0, 0, 0.16);
+        transform: translate(-50%, -50%);
+        transition: transform 0.15s ease;
+      }
+
+      .video-facade:hover .video-play {
+        transform: translate(-50%, -50%) scale(1.06);
+      }
+
+      .video-play::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 54%;
+        transform: translate(-50%, -50%);
+        border-style: solid;
+        border-width: 7px 0 7px 11px;
+        border-color: transparent transparent transparent #367b8e;
+      }
+
+      .research-video figcaption {
+        font-family: 'Source Code Pro', monospace;
+        font-size: 12px;
+        font-weight: 400;
+        letter-spacing: 0.2px;
+        color: #8a8a8a;
+        margin-top: 8px;
+        line-height: 1.4;
+      }
+
       .accent {
         color: #367b8e;
         font-weight: 700;
@@ -204,6 +328,18 @@
         main { padding: 4vh 6vw 6vh; }
         .page-title { font-size: 28px; margin-bottom: 3vh; }
 
+        .research-intro {
+          flex-direction: column;
+          gap: 3vh;
+        }
+        .research-video {
+          flex: none;
+          width: 100%;
+          max-width: 390px;
+          margin-left: auto;
+          margin-right: auto;
+        }
+
         .paper-entry {
           flex-direction: column;
           gap: 1vh;
@@ -234,10 +370,39 @@
     </header>
 
     <main>
-      <div class="page-title">Research</div>
+      <div class="research-intro">
+        <div class="research-intro-copy">
+          <div class="page-title">Research</div>
+          <div class="page-summary">
+            <p>My research develops and applies computational methods to build and evaluate <span class="accent">responsible AI systems</span> that improve organizational decisions, services, and public policy.</p>
+            <p>I am broadly interested in questions related to:</p>
+            <ul class="research-questions">
+              <li><span class="accent research-label">Design:</span> How should we make decisions about algorithmic inputs and objectives to improve outcomes, equality, and alignment with policy goals?</li>
+              <li><span class="accent research-label">Evaluation:</span> What methods should we use for evaluating an algorithm’s impacts?</li>
+              <li><span class="accent research-label">Deployment:</span> How can we build, deploy, and rigorously evaluate AI systems that improve decisions and services in real-world settings?</li>
+            </ul>
+          </div>
+        </div>
 
-      <div class="page-summary">
-        My research develops and applies computational methods to improve decision-making and policy. I am broadly interested in questions related to <span class="accent">discrimination</span>, <span class="accent">inequality</span>, and <span class="accent">responsible applications of AI</span> to advance organizational and policy goals. I work across a range of domains, including <span class="accent">healthcare</span>, <span class="accent">lending</span>, <span class="accent">criminal justice</span>, and <span class="accent">education</span>. 
+        <figure class="research-video">
+          <div class="video-shell">
+            <iframe
+              class="video-player"
+              title="A short clip about my research on algorithmic bias in lending."
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+            <button class="video-facade" type="button" aria-label="Play: A short clip about my research on algorithmic bias in lending." onclick="playResearchVideo(this)">
+              <img
+                src="https://i.ytimg.com/vi/k17cZFgTKxs/sddefault.jpg"
+                alt=""
+              >
+              <span class="video-play" aria-hidden="true"></span>
+            </button>
+          </div>
+          <figcaption>A short clip about my research on algorithmic bias in lending.</figcaption>
+        </figure>
       </div>
       <div class="paper-list">
 
@@ -315,6 +480,22 @@
 
       </div>
     </main>
+
+    <script>
+      function playResearchVideo(button) {
+        var shell = button.parentNode;
+        var iframe = shell.querySelector("iframe");
+        if (location.protocol !== "http:" && location.protocol !== "https:") {
+          window.open("https://www.youtube.com/watch?v=k17cZFgTKxs", "_blank", "noopener");
+          return;
+        }
+        if (iframe.dataset.started !== "yes") {
+          iframe.dataset.started = "yes";
+          iframe.src = "https://www.youtube.com/embed/k17cZFgTKxs?autoplay=1&rel=0";
+        }
+        shell.classList.add("is-playing");
+      }
+    </script>
 
   </body>
 </html>
